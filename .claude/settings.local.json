@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-Process *)",
+      "PowerShell(Get-Content \"public\\\\assets\\\\3dGedung.glb\" -TotalCount 1 -Encoding Byte | Select-Object -First 20 | ForEach-Object { [char]$_ })",
+      "PowerShell(try { Invoke-WebRequest -Uri \"http://localhost:3000/assets/3dGedung.glb\" -Method Head -UseBasicParsing | Select-Object StatusCode, Headers } catch { Write-Output \"Error: $_\" })",
+      "PowerShell(try { $response = Invoke-WebRequest -Uri \"http://localhost:3000\" -UseBasicParsing; Write-Output \"Status: $\\($response.StatusCode\\)\"; Write-Output \"Length: $\\($response.Content.Length\\)\" } catch { Write-Output \"Error: $_\" })",
+      "PowerShell(try { Invoke-WebRequest -Uri \"http://localhost:3000/assets/3dGedung.glb\" -Method Head -UseBasicParsing | Out-Null; Write-Output \"GLB: OK\" } catch { Write-Output \"Error: $_\" })",
+      "PowerShell(npx tsc --noEmit 2>&1 | Select-Object -First 30)",
+      "PowerShell(Remove-Item *)",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:3000/assets/3dGedung.glb\" -Method Head -UseBasicParsing; Write-Output \"GLB Status: $\\($r.StatusCode\\), Size: $\\($r.Headers['Content-Length']\\) bytes\" } catch { Write-Output \"Error: $_\" })",
+      "PowerShell($r = Invoke-WebRequest -Uri \"http://localhost:3000\" -UseBasicParsing; $r.Content.Substring\\(0, [Math]::Min\\(2000, $r.Content.Length\\)\\))",
+      "PowerShell($r = Invoke-WebRequest -Uri \"http://localhost:3000\" -UseBasicParsing; $matches = [regex]::Matches\\($r.Content, 'src=\"\\(/_next/[^\"]+\\)\"'\\); Write-Output \"Found $\\($matches.Count\\) script tags\"; $matches | ForEach-Object { $_.Groups[1].Value } | Select-Object -First 20)"
+    ]
+  }
+}
